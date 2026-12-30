@@ -565,29 +565,13 @@ The purpose is to build software that creates real value for developers.
 
 ---
 
-## ☕ Support the Project
+<p align="center"> <strong>KONGALI1720 Multi-Agent Harness</strong> </p>
 
-If this project has helped your research, learning, or security operations, consider supporting its continued development.
+<p align="center"> BUILD · ORCHESTRATE · SECURE · EVALUATE · EXTEND </p>
 
-<p align="center">
-  <a href="https://www.paypal.com/paypalme/bungtempong99">
-    <img src="https://img.shields.io/badge/☕-Support_Development-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000" alt="Support Development">
-  </a>
-</p>
+<p align="center"> <strong>BUILD SOMETHING THE NEXT GENERATION CAN USE.</strong> </p>
 
-Your support helps sustain development, improve documentation, maintain existing projects, build new tools, and dedicate more time to open-source work.
-
----
-
-<p align="center">
-
-### BUILD · SECURE · ANALYZE · INNOVATE
-
-**Maintained by [KONGALI1720](https://github.com/kongali1720)**
-
-*AppSec · FinTech · Web3 · Cybersecurity*
-
-</p>
+<p align="center"> Maintained by <a href="https://github.com/kongali1720">KONGALI1720</a> </p>
 
 ---
 
