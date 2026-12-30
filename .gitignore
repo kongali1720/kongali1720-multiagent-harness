@@ -19,3 +19,9 @@ logs/*.jsonl
 
 # IDE
 .vscode/
+
+# Local artifacts (not for version control)
+README.md.bak
+audit.jsonl
+signing-key.txt
+visi-misi.txt
