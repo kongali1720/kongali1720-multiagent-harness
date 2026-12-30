@@ -18,6 +18,16 @@ You should see **41 tests pass** - including the end-to-end calculator workflow 
 
 ---
 
+## Run the workflow
+
+```bash
+python scripts/run_workflow.py
+```
+
+This creates an isolated worktree, writes calculator.py and test_calculator.py, runs the test suite inside the worktree, records an audit log, and prints a summary. Your main working tree is not modified.
+
+---
+
 ## Full architecture and roadmap
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -67,7 +77,7 @@ Developers need more than access to a model API. They need:
 
 KONGALI1720 Multi-Agent Harness is designed to bring these engineering capabilities together.
 
-Our mission is to help developers move from experimental agent demonstrations to structured, testable, maintainable, and accountable AI engineering systems.
+Our mission is to help developers move from experimental agent workflownstrations to structured, testable, maintainable, and accountable AI engineering systems.
 
 ## 3. The Five Engineering Challenges
 
@@ -213,7 +223,7 @@ flowchart TD
     REPORT --> END
 ```
 
-### Expected Demonstration
+### Expected Workflownstration
 
 A developer submits:
 
@@ -222,7 +232,7 @@ Create a Python calculator module with unit tests.
 Run the tests, review the changes, and produce an execution report.
 ```
 
-The system should demonstrate:
+The system should workflownstrate:
 
 1. Planner creates an actionable task plan.
 2. Executor works in an isolated Git worktree.
@@ -233,7 +243,7 @@ The system should demonstrate:
 7. Audit logs capture the execution history.
 8. An execution report presents the final outcome.
 
-The demonstration must be backed by real file changes, test results, review evidence, and audit records. Mock providers may be used for deterministic tests, but must not be misrepresented as real model-driven execution.
+The workflownstration must be backed by real file changes, test results, review evidence, and audit records. Mock providers may be used for deterministic tests, but must not be misrepresented as real model-driven execution.
 
 ## 7. Engineering Pillars
 
@@ -310,7 +320,7 @@ Acceptance evidence:
 
 ### Phase 3 — Real Multi-Agent Coding Workflow
 
-**Objective:** Demonstrate a complete software engineering task handled by collaborating agents.
+**Objective:** Workflownstrate a complete software engineering task handled by collaborating agents.
 
 Deliverables:
 
@@ -439,7 +449,7 @@ This project is developed incrementally. The following status labels distinguish
 | Git worktree management                  | Implemented foundation                     | `tests/test_end_to_end_calculator.py` |
 | Structured audit logging                 | Implemented foundation (JSONL persisted)   | `audit.jsonl` written by `Orchestrator._write_audit_jsonl` |
 | Strict tool argument schemas             | Planned milestone                          | - |
-| Complete real coding workflow            | Minimal end-to-end demo verified           | `tests/test_end_to_end_calculator.py` |
+| Complete real coding workflow            | Minimal end-to-end workflow verified           | `tests/test_end_to_end_calculator.py` |
 | Reproducible evaluation framework        | Planned milestone                          | - |
 | Public Agent and Tool SDK                | Planned milestone                          | - |
 
@@ -561,7 +571,7 @@ Galaxy Brain and other recognition may be milestones along the journey, but they
 
 The purpose is to build software that creates real value for developers.
 
-> We are not building AI for a demonstration. We are building infrastructure developers can build upon.
+> We are not building AI for a workflownstration. We are building infrastructure developers can build upon.
 
 ---
 
