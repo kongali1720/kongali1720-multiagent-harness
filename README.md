@@ -1,4 +1,11 @@
-<p align="center"><img src="https://raw.githubusercontent.com/kongali1720/KongWallet-Payment-Gateway-API/main/kop_surat.jpg" width="100%" alt="KONGALI1720 Official Header"></p>
+<!-- KONGALI1720 HERO BANNER -->
+<p align="center">
+  <img
+    src="assets/branding/kongali1720-future-ai-agent-platform.png"
+    width="100%"
+    alt="KONGALI1720 Future AI Agent Platform"
+  >
+</p><p align="center"><img src="https://raw.githubusercontent.com/kongali1720/KongWallet-Payment-Gateway-API/main/kop_surat.jpg" width="100%" alt="KONGALI1720 Official Header"></p>
 <p align="center"><img src="https://raw.githubusercontent.com/kongali1720/kongali1720/main/kongali1720-github-profile-banner.png" width="100%" alt="KONGALI1720 Banner"></p>
 <p align="center"><a href="https://github.com/kongali1720/kongali1720-multiagent-harness/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI Status"></a><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"><img src="https://img.shields.io/badge/Architecture-Multi--Agent%20Harness-111827?style=for-the-badge&logo=openai&logoColor=00E5FF" alt="Multi-Agent Harness"><img src="https://img.shields.io/badge/Guardrails-Policy%20Enforced-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Guardrails"><img src="https://img.shields.io/badge/Audit-JSONL%20Trace-F59E0B?style=for-the-badge&logo=databricks&logoColor=white" alt="Audit Trace"></p>
 
