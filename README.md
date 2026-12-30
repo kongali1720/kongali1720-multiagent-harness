@@ -428,20 +428,20 @@ Acceptance evidence:
 
 ## 9. Project Status
 
-This project is developed incrementally. The following status labels distinguish implemented foundations from future goals.
+This project is developed incrementally. The following status labels distinguish implemented capabilities from future goals.
 
-| Capability | Current Direction |
-|---|---|
-| Planner / Executor / Reviewer foundation | Implemented foundation |
-| OpenAI-compatible provider adapter | Implemented foundation |
-| Tool registry | Implemented foundation |
-| Argument-aware guardrails | Implemented foundation |
-| Git worktree management | Implemented foundation |
-| Structured audit logging | Implemented foundation |
-| Strict tool argument schemas | Planned milestone |
-| Complete real coding workflow | Primary integration target |
-| Reproducible evaluation framework | Planned milestone |
-| Public Agent and Tool SDK | Planned milestone |
+| Capability                               | Current Direction                          | Evidence |
+| ---------------------------------------- | ------------------------------------------ | -------- |
+| Planner / Executor / Reviewer foundation | Implemented foundation                     | `tests/test_end_to_end_calculator.py` |
+| OpenAI-compatible provider adapter       | Implemented foundation                     | `tests/test_provider.py` |
+| Tool registry                            | Implemented foundation                     | `tests/test_phase2.py` |
+| Argument-aware guardrails                | Implemented foundation + adversarial tests | `tests/test_governance_adversarial.py`, `tests/test_executor_guardrail_integration.py` |
+| Git worktree management                  | Implemented foundation                     | `tests/test_end_to_end_calculator.py` |
+| Structured audit logging                 | Implemented foundation (JSONL persisted)   | `audit.jsonl` written by `Orchestrator._write_audit_jsonl` |
+| Strict tool argument schemas             | Planned milestone                          | — |
+| Complete real coding workflow            | Minimal end-to-end demo verified           | `tests/test_end_to_end_calculator.py` |
+| Reproducible evaluation framework        | Planned milestone                          | — |
+| Public Agent and Tool SDK                | Planned milestone                          | — |
 
 *Status descriptions must be updated as features are implemented, tested, and verified. An implemented foundation does not automatically mean production readiness.*
 
