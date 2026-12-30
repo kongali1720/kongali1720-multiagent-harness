@@ -1,3 +1,29 @@
+# KONGALI1720 Multi-Agent Harness
+
+**Let AI modify your code in an isolated Git worktree - with audit logs, guardrails, and tests. If it breaks, your main repo is untouched.**
+
+An open-source engineering foundation for running multi-agent coding tasks safely: Planner -> Executor -> Reviewer, each step governed, isolated, and auditable.
+
+---
+
+## Quickstart (2 minutes)
+
+```bash
+git clone https://github.com/kongali1720/kongali1720-multiagent-harness.git
+cd kongali1720-multiagent-harness
+python -m unittest discover -s tests -v
+```
+
+You should see **41 tests pass** - including the end-to-end calculator workflow and the adversarial guardrail tests.
+
+---
+
+## Full architecture and roadmap
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+---
+
 <!-- KONGALI1720 HERO BANNER -->
 <p align="center">
   <img
