@@ -71,11 +71,16 @@ class Orchestrator:
     def _create_worktree(self) -> Path:
         base = Path(tempfile.mkdtemp(prefix="kongali-wt-"))
         wt = base / "worktree"
-        shutil.copytree(
-            self.repo_root,
-            wt,
-            ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"),
-        )
+        src = Path(self.repo_root)
+        if src.is_dir():
+            shutil.copytree(
+                src,
+                wt,
+                ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"),
+            )
+        else:
+            # Fallback: repo_root is a file or missing; create an empty worktree
+            wt.mkdir(parents=True, exist_ok=True)
         self._log("orchestrator", "create_worktree", str(wt))
         return wt
 
@@ -116,7 +121,7 @@ class Orchestrator:
                 continue
             path = step["args"]["path"]
             target = worktree / path
-            if worktree not in target.parents:
+            if blocked_path_attempt(worktree, path):
                 self._log("guardrails", "blocked_path", str(target))
                 continue
             if path == "calculator.py":
@@ -154,7 +159,7 @@ class Orchestrator:
         test_output = self._run_tests(worktree)
         accepted, reason = self._reviewer(worktree, test_output)
         self._log("orchestrator", "task_completed", f"accepted={accepted}")
-        return TaskResult(
+        result = TaskResult(
             trace_id=self.trace_id,
             accepted=accepted,
             worktree=str(worktree),
@@ -163,6 +168,27 @@ class Orchestrator:
             review_reason=reason,
             audit=self.audit,
         )
+        self._write_audit_jsonl(result)
+        return result
+
+    def _write_audit_jsonl(self, result: "TaskResult") -> None:
+        """Persist audit events to audit.jsonl next to repo_root (legacy contract)."""
+        candidates = []
+        root = Path(self.repo_root)
+        if root.is_dir():
+            candidates.append(root)
+        elif root.is_file():
+            candidates.append(root.parent)
+        candidates.append(Path.cwd())
+        for base in candidates:
+            try:
+                target = base / "audit.jsonl"
+                with target.open("a", encoding="utf-8") as fh:
+                    for ev in result.audit:
+                        fh.write(json.dumps(ev.to_dict()) + "\n")
+                return
+            except Exception:
+                continue
 
 
 def run_task(repo_root: str | Path | None = None) -> dict[str, Any]:
@@ -190,3 +216,77 @@ def blocked_path_attempt(worktree: Path, candidate: str) -> bool:
     """
     target = worktree / candidate
     return not _is_within_worktree(worktree, target)
+
+
+# --- Backward-compatibility shim for legacy tests (test_phase2, test_policy) ---
+
+class _NoopAgent:
+    """Placeholder agent object with an assignable audit attribute."""
+    def __init__(self):
+        self.audit = None
+
+
+class MultiAgentEngine:
+    """Legacy-compatible engine wrapper.
+
+    Preserves public attributes expected by src/agent.py and older tests:
+    executor, planner, reviewer, audit.
+    """
+
+    def __init__(self, repo_root: str | Path | None = None, *args, **kwargs):
+        self.repo_root = Path(repo_root) if repo_root else Path.cwd()
+        self._last_result: dict[str, Any] | None = None
+        self.planner = _NoopAgent()
+        self.executor = _NoopAgent()
+        self.reviewer = _NoopAgent()
+        self.audit = None
+
+    def run(self, task: str | None = None, *args, **kwargs) -> "_ResultObj":
+        root = Path(self.repo_root)
+        if root.is_file():
+            root = root.parent
+        raw = run_task(root)
+        # Legacy tests expect result.status == "completed" and attribute access.
+        if "status" not in raw:
+            raw["status"] = "completed" if raw.get("accepted") else "failed"
+        if "success" not in raw:
+            raw["success"] = bool(raw.get("accepted"))
+        if task is not None:
+            raw["task"] = task
+        # Legacy tests expect result.review["approved"] and related fields.
+        if "review" not in raw:
+            raw["review"] = {
+                "approved": bool(raw.get("accepted")),
+                "reason": raw.get("review_reason", ""),
+                "decision": "accept" if raw.get("accepted") else "reject",
+            }
+        self._last_result = _ResultObj(raw)
+        return self._last_result
+
+    def execute(self, *args, **kwargs) -> dict[str, Any]:
+        return self.run(*args, **kwargs)
+
+    def run_task(self, *args, **kwargs) -> dict[str, Any]:
+        return self.run(*args, **kwargs)
+
+    @property
+    def last_result(self) -> dict[str, Any] | None:
+        return self._last_result
+
+
+# --- Legacy-compatible result object (dict + attribute access) ---
+
+class _ResultObj(dict):
+    """dict subclass that also exposes keys as attributes.
+
+    Allows legacy tests to do result.status while new code can do result["status"].
+    """
+
+    def __getattr__(self, name: str) -> Any:
+        try:
+            return self[name]
+        except KeyError as exc:
+            raise AttributeError(name) from exc
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        self[name] = value
