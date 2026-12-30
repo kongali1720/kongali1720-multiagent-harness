@@ -565,15 +565,15 @@ The purpose is to build software that creates real value for developers.
 
 ---
 
-\<p align="center">   \<strong>KONGALI1720 Multi-Agent Harness\</strong> \</p>
+<p align="center">   <strong>KONGALI1720 Multi-Agent Harness</strong> </p>
 
-\<p align="center">   BUILD · ORCHESTRATE · SECURE · EVALUATE · EXTEND \</p>
+<p align="center">   BUILD · ORCHESTRATE · SECURE · EVALUATE · EXTEND </p>
 
-\<p align="center">   \<strong>BUILD SOMETHING THE NEXT GENERATION CAN USE.\</strong> \</p>
+<p align="center">   <strong>BUILD SOMETHING THE NEXT GENERATION CAN USE.</strong> </p>
 
-\<p align="center">
-&#x20; Maintained by \<a href="[https://github.com/kongali1720](https://github.com/kongali1720)">KONGALI1720\</a>
-\</p>
+<p align="center">
+&#x20; Maintained by <a href="[https://github.com/kongali1720](https://github.com/kongali1720)">KONGALI1720</a>
+</p>
 
 ---
 
