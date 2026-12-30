@@ -3,3 +3,19 @@ __pycache__/
 .env
 logs/*.jsonl
 .venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Runtime
+logs/*.jsonl
+
+# IDE
+.vscode/
