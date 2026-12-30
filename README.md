@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/kongali1720/kongali1720-multiagent-harness/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI Status">
+    <img src="https://github.com/kongali1720/kongali1720-multiagent-harness/actions/workflows/ci.yml/badge.svg" alt="CI Status">
   </a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Architecture-Multi--Agent%20Harness-111827?style=for-the-badge&logo=openai&logoColor=00E5FF" alt="Multi-Agent Harness">
