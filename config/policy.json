@@ -1,0 +1,1 @@
+{"max_steps":12,"require_approval_for":["git push","rm -rf","docker deploy","network_write"],"blocked_patterns":[":(){:|:&};:","mkfs","dd if="]}
