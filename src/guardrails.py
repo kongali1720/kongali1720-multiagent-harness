@@ -1,7 +1,6 @@
 import json
 from typing import Any
 
-
 def evaluate_command(command: str, policy: dict) -> dict:
     normalized = " ".join(command.strip().split()).lower()
 
@@ -28,9 +27,12 @@ def evaluate_command(command: str, policy: dict) -> dict:
     }
 
 
-def evaluate_tool_call(tool_name: str, arguments: dict[str, Any],
-                       policy: dict) -> dict:
-    """Evaluate both the tool identity and its complete argument payload."""
+def evaluate_tool_call(
+    tool_name: str,
+    arguments: dict[str, Any],
+    policy: dict,
+) -> dict:
+    """Evaluate tool identity and its complete argument payload."""
     if not isinstance(tool_name, str) or not tool_name.strip():
         return {
             "allowed": False,
@@ -45,11 +47,17 @@ def evaluate_tool_call(tool_name: str, arguments: dict[str, Any],
             "reason": "invalid_tool_arguments",
         }
 
-    payload = json.dumps(
-        {"tool": tool_name, "arguments": arguments},
-        sort_keys=True,
-        ensure_ascii=True,
-        default=str,
-    )
+    try:
+        payload = json.dumps(
+            {"tool": tool_name, "arguments": arguments},
+            sort_keys=True,
+            ensure_ascii=True,
+        )
+    except (TypeError, ValueError):
+        return {
+            "allowed": False,
+            "needs_approval": False,
+            "reason": "non_json_tool_arguments",
+        }
 
     return evaluate_command(payload, policy)

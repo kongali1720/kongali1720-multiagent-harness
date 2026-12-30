@@ -5,37 +5,9 @@
     width="100%"
     alt="KONGALI1720 Future AI Agent Platform"
   >
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/kongali1720/KongWallet-Payment-Gateway-API/main/kop_surat.jpg" width="100%" alt="KONGALI1720 Official Header">
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/kongali1720/kongali1720/main/kongali1720-github-profile-banner.png" width="100%" alt="KONGALI1720 Banner">
-</p>
-
-<p align="center">
-  <a href="https://github.com/kongali1720/kongali1720-multiagent-harness/actions/workflows/ci.yml">
-    <img src="https://github.com/kongali1720/kongali1720-multiagent-harness/actions/workflows/ci.yml/badge.svg" alt="CI Status">
-  </a>
-  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Architecture-Multi--Agent%20Harness-111827?style=for-the-badge&logo=openai&logoColor=00E5FF" alt="Multi-Agent Harness">
-  <img src="https://img.shields.io/badge/Guardrails-Policy%20Enforced-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Guardrails">
-  <img src="https://img.shields.io/badge/Audit-JSONL%20Trace-F59E0B?style=for-the-badge&logo=databricks&logoColor=white" alt="Audit Trace">
-</p>
-
-# KONGALI1720 Multi-Agent Harness
-
-<p align="center">
-  <strong>BUILD SOMETHING THE NEXT GENERATION CAN USE.</strong>
-</p>
-
-<p align="center">
-  An open-source engineering foundation for building, orchestrating, evaluating, and securing intelligent multi-agent systems.
-</p>
-
----
+</p><p align="center"><img src="https://raw.githubusercontent.com/kongali1720/KongWallet-Payment-Gateway-API/main/kop_surat.jpg" width="100%" alt="KONGALI1720 Official Header"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/kongali1720/kongali1720/main/kongali1720-github-profile-banner.png" width="100%" alt="KONGALI1720 Banner"></p>
+<p align="center"><a href="https://github.com/kongali1720/kongali1720-multiagent-harness/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI Status"></a><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"><img src="https://img.shields.io/badge/Architecture-Multi--Agent%20Harness-111827?style=for-the-badge&logo=openai&logoColor=00E5FF" alt="Multi-Agent Harness"><img src="https://img.shields.io/badge/Guardrails-Policy%20Enforced-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Guardrails"><img src="https://img.shields.io/badge/Audit-JSONL%20Trace-F59E0B?style=for-the-badge&logo=databricks&logoColor=white" alt="Audit Trace"></p>
 
 ## 1. Project Vision
 
@@ -73,15 +45,17 @@ Our mission is to help developers move from experimental agent demonstrations to
 
 ## 3. The Five Engineering Challenges
 
-| Challenge | Engineering Objective |
-|---|---|
-| Coordination | Coordinate specialized agents without losing task context or direction. |
-| Reliability | Verify agent outputs before accepting them. |
-| Security | Control tool access and execution boundaries. |
-| Transparency | Make decisions, activities, and outcomes auditable. |
-| Extensibility | Allow developers to build their own agents, providers, and tools. |
+| Challenge     | Engineering Objective                                                   |
+| ------------- | ----------------------------------------------------------------------- |
+| Coordination  | Coordinate specialized agents without losing task context or direction. |
+| Reliability   | Verify agent outputs before accepting them.                             |
+| Security      | Control tool access and execution boundaries.                           |
+| Transparency  | Make decisions, activities, and outcomes auditable.                     |
+| Extensibility | Allow developers to build their own agents, providers, and tools.       |
 
 ## 4. Engineering Principles
+
+We build around five principles:
 
 - **Open:** Developers should be able to inspect, extend, and adapt the system.
 - **Modular:** Components should evolve independently without unnecessary architectural lock-in.
@@ -98,7 +72,7 @@ flowchart TB
     DEV["Developer / Engineering Team"]
     CLI["Developer Interface<br/>CLI · Python API · SDK"]
     ORCH["Multi-Agent Orchestrator<br/>Task State · Coordination · Workflow"]
-
+    
     subgraph AGENTS["Specialized Agent Layer"]
         PLAN["Planner<br/>Task Decomposition"]
         EXEC["Executor<br/>Task Execution"]
@@ -153,18 +127,18 @@ flowchart TB
 
 ### Core Components
 
-| Component | Responsibility |
-|---|---|
-| Planner | Understand objectives and create structured task plans. |
-| Executor | Execute approved tasks through registered tools. |
-| Reviewer | Inspect execution outcomes and verify results. |
-| Orchestrator | Coordinate agents, task states, and workflow transitions. |
-| Tool Registry | Register and manage available tools. |
-| Schema Validation | Validate tool arguments against explicit contracts. |
-| Guardrails | Enforce execution policies and approval requirements. |
-| Worktree Manager | Isolate engineering tasks using Git worktrees. |
-| Provider Adapters | Connect the system to supported model providers. |
-| Audit Logger | Record structured execution events and evidence. |
+| Component         | Responsibility                                            |
+| ----------------- | --------------------------------------------------------- |
+| Planner           | Understand objectives and create structured task plans.   |
+| Executor          | Execute approved tasks through registered tools.          |
+| Reviewer          | Inspect execution outcomes and verify results.            |
+| Orchestrator      | Coordinate agents, task states, and workflow transitions. |
+| Tool Registry     | Register and manage available tools.                      |
+| Schema Validation | Validate tool arguments against explicit contracts.       |
+| Guardrails        | Enforce execution policies and approval requirements.     |
+| Worktree Manager  | Isolate engineering tasks using Git worktrees.            |
+| Provider Adapters | Connect the system to supported model providers.          |
+| Audit Logger      | Record structured execution events and evidence.          |
 | Evaluation Engine | Measure outcomes using reproducible tests and benchmarks. |
 
 *This is the target architecture. Components are implemented incrementally; the diagram does not imply that every capability is already production-ready.*
@@ -237,16 +211,16 @@ The demonstration must be backed by real file changes, test results, review evid
 
 ## 7. Engineering Pillars
 
-| Pillar | Target Capabilities |
-|---|---|
-| Multi-Agent Orchestration | Planner, Executor, Reviewer, task coordination |
-| Model Independence | Provider adapters, OpenAI-compatible integration |
-| Tool Governance | Registry, schemas, permissions, guardrails |
-| Execution Isolation | Git worktree-based task workflows |
-| Auditability | Structured logs, execution traces, evidence |
-| Evaluation | Reproducible tests, benchmarks, reports |
-| Extensibility | Agent SDK, Tool SDK, plugin interfaces |
-| Developer Experience | CLI, Python API, documentation, examples |
+| Pillar                    | Target Capabilities                              |
+| ------------------------- | ------------------------------------------------ |
+| Multi-Agent Orchestration | Planner, Executor, Reviewer, task coordination   |
+| Model Independence        | Provider adapters, OpenAI-compatible integration |
+| Tool Governance           | Registry, schemas, permissions, guardrails       |
+| Execution Isolation       | Git worktree-based task workflows                |
+| Auditability              | Structured logs, execution traces, evidence      |
+| Evaluation                | Reproducible tests, benchmarks, reports          |
+| Extensibility             | Agent SDK, Tool SDK, plugin interfaces           |
+| Developer Experience      | CLI, Python API, documentation, examples         |
 
 ## 8. Development Roadmap
 
@@ -430,18 +404,18 @@ Acceptance evidence:
 
 This project is developed incrementally. The following status labels distinguish implemented capabilities from future goals.
 
-| Capability                               | Current Direction                          | Evidence |
-| ---------------------------------------- | ------------------------------------------ | -------- |
-| Planner / Executor / Reviewer foundation | Implemented foundation                     | `tests/test_end_to_end_calculator.py` |
-| OpenAI-compatible provider adapter       | Implemented foundation                     | `tests/test_provider.py` |
-| Tool registry                            | Implemented foundation                     | `tests/test_phase2.py` |
-| Argument-aware guardrails                | Implemented foundation + adversarial tests | `tests/test_governance_adversarial.py`, `tests/test_executor_guardrail_integration.py` |
-| Git worktree management                  | Implemented foundation                     | `tests/test_end_to_end_calculator.py` |
-| Structured audit logging                 | Implemented foundation (JSONL persisted)   | `audit.jsonl` written by `Orchestrator._write_audit_jsonl` |
-| Strict tool argument schemas             | Planned milestone                          | — |
-| Complete real coding workflow            | Minimal end-to-end demo verified           | `tests/test_end_to_end_calculator.py` |
-| Reproducible evaluation framework        | Planned milestone                          | — |
-| Public Agent and Tool SDK                | Planned milestone                          | — |
+| Capability                               | Current Direction          |
+| ---------------------------------------- | -------------------------- |
+| Planner / Executor / Reviewer foundation | Implemented foundation     |
+| OpenAI-compatible provider adapter       | Implemented foundation     |
+| Tool registry                            | Implemented foundation     |
+| Argument-aware guardrails                | Implemented foundation     |
+| Git worktree management                  | Implemented foundation     |
+| Structured audit logging                 | Implemented foundation     |
+| Strict tool argument schemas             | Planned milestone          |
+| Complete real coding workflow            | Primary integration target |
+| Reproducible evaluation framework        | Planned milestone          |
+| Public Agent and Tool SDK                | Planned milestone          |
 
 *Status descriptions must be updated as features are implemented, tested, and verified. An implemented foundation does not automatically mean production readiness.*
 
@@ -449,17 +423,17 @@ This project is developed incrementally. The following status labels distinguish
 
 We measure progress through evidence, not marketing claims.
 
-| Area | Required Evidence |
-|---|---|
-| Functionality | Working implementation and integration tests |
-| Reliability | Regression tests and reproducible results |
-| Security | Input validation, permissions, execution boundaries |
-| CI | Successful workflow runs |
-| Usability | Verified installation and quickstart |
-| Transparency | Audit logs and execution reports |
-| Evaluation | Documented benchmarks and metrics |
-| Adoption | External users, contributors, and integrations |
-| Trust | Changelog, release notes, security reporting process |
+| Area          | Required Evidence                                    |
+| ------------- | ---------------------------------------------------- |
+| Functionality | Working implementation and integration tests         |
+| Reliability   | Regression tests and reproducible results            |
+| Security      | Input validation, permissions, execution boundaries  |
+| CI            | Successful workflow runs                             |
+| Usability     | Verified installation and quickstart                 |
+| Transparency  | Audit logs and execution reports                     |
+| Evaluation    | Documented benchmarks and metrics                    |
+| Adoption      | External users, contributors, and integrations       |
+| Trust         | Changelog, release notes, security reporting process |
 
 We do not claim a feature is complete merely because code has been added. It must be tested and its actual capabilities documented.
 
@@ -565,13 +539,15 @@ The purpose is to build software that creates real value for developers.
 
 ---
 
-<p align="center"> <strong>KONGALI1720 Multi-Agent Harness</strong> </p>
+\<p align="center">   \<strong>KONGALI1720 Multi-Agent Harness\</strong> \</p>
 
-<p align="center"> BUILD · ORCHESTRATE · SECURE · EVALUATE · EXTEND </p>
+\<p align="center">   BUILD · ORCHESTRATE · SECURE · EVALUATE · EXTEND \</p>
 
-<p align="center"> <strong>BUILD SOMETHING THE NEXT GENERATION CAN USE.</strong> </p>
+\<p align="center">   \<strong>BUILD SOMETHING THE NEXT GENERATION CAN USE.\</strong> \</p>
 
-<p align="center"> Maintained by <a href="https://github.com/kongali1720">KONGALI1720</a> </p>
+\<p align="center">
+&#x20; Maintained by \<a href="[https://github.com/kongali1720](https://github.com/kongali1720)">KONGALI1720\</a>
+\</p>
 
 ---
 
