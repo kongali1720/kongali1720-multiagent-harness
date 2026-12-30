@@ -119,5 +119,30 @@ class ExecutorWorktreeTests(unittest.TestCase):
             )
 
 
+    def test_executor_blocks_dangerous_tool_arguments(self):
+        invoked = []
+        registry = ToolRegistry()
+        registry.register(
+            "inspect",
+            lambda command: invoked.append(command),
+        )
+        manager = FakeWorktreeManager(str(self.root / "worktrees"))
+        policy = {
+            "blocked_patterns": ["rm -rf"],
+            "require_approval_for": [],
+        }
+        executor = Executor(registry, self.audit, policy, manager)
+
+        self.plan.steps[0].tool_call.arguments = {
+            "command": "rm -rf /tmp/important"
+        }
+
+        results = executor.execute(self.plan, "trace-guardrail")
+
+        self.assertEqual(results[0]["status"], "blocked")
+        self.assertEqual(invoked, [])
+
+
+
 if __name__ == "__main__":
     unittest.main()
