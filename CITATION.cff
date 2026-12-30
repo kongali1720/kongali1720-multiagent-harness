@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "KONGALI1720 Multi-Agent Harness"
+authors:
+  - name: "KONGALI1720"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/kongali1720/kongali1720-multiagent-harness"
+keywords:
+  - multi-agent
+  - coding-agent
+  - agent-orchestration
+  - git-worktree
+  - security
+  - guardrails
+  - audit-logging
