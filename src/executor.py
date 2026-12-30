@@ -3,7 +3,7 @@ from typing import Any
 
 from src.audit import AuditLogger
 from src.contracts import AgentPlan
-from src.guardrails import evaluate_command
+from src.guardrails import evaluate_tool_call
 from src.tools.registry import ToolRegistry
 from src.worktrees import GitWorktreeManager
 
@@ -57,7 +57,7 @@ class Executor:
 
             tool = step.tool_call
 
-            decision = evaluate_command(tool.tool_name, self.policy)
+            decision = evaluate_tool_call(tool.tool_name, tool.arguments, self.policy)
 
             self.audit.record(
                 "guardrail_check",
