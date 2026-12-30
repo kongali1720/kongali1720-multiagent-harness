@@ -602,3 +602,9 @@ to open-source work.
 **KONGALI1720 — Open Source Ecosystem**
 
 </div>
+
+---
+
+## License
+
+Licensed under the **Apache License 2.0**. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details.
