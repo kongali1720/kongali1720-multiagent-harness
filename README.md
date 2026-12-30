@@ -35,6 +35,27 @@ flowchart TD
     M -- Yes --> I
 ```
 
+## Isolated Git Worktrees
+
+Create a separate Git branch and working directory for an agent task:
+
+```python
+from src.worktrees import GitWorktreeManager
+
+manager = GitWorktreeManager(repo_path=".")
+task_path = manager.create("task-001", base_ref="HEAD")
+
+print(f"Agent workspace: {task_path}")
+
+# After reviewing and preserving any required changes:
+manager.remove("task-001")
+```
+
+Each task receives its own `agent/<task_id>` branch. Worktrees are created
+outside the source repository by default. Removal is non-forced: Git refuses
+to remove a worktree with uncommitted changes. This module provides workspace
+lifecycle management; it does not itself execute or sandbox agent tools.
+
 ## Quick Start
 ```bash
 python -m unittest discover -s tests -v

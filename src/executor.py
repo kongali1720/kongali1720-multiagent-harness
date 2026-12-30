@@ -1,7 +1,12 @@
+from pathlib import Path
+from typing import Any
+
 from src.audit import AuditLogger
 from src.contracts import AgentPlan
 from src.guardrails import evaluate_command
 from src.tools.registry import ToolRegistry
+from src.worktrees import GitWorktreeManager
+
 
 class Executor:
     def __init__(
@@ -9,13 +14,35 @@ class Executor:
         registry: ToolRegistry,
         audit: AuditLogger,
         policy: dict,
+        worktree_manager: GitWorktreeManager | None = None,
     ):
         self.registry = registry
         self.audit = audit
         self.policy = policy
+        self.worktree_manager = worktree_manager
 
     def execute(self, plan: AgentPlan, trace_id: str) -> list[dict]:
         results = []
+        workspace_path: Path | None = None
+
+        if self.worktree_manager is not None:
+            try:
+                workspace_path = self.worktree_manager.create(plan.task_id)
+                self.audit.record(
+                    "workspace_created",
+                    trace_id,
+                    task_id=plan.task_id,
+                    workspace_path=str(workspace_path),
+                )
+            except Exception as exc:
+                result = {
+                    "step_id": "WORKSPACE",
+                    "status": "error",
+                    "error": f"Workspace creation failed: {exc}",
+                }
+                results.append(result)
+                self.audit.record("workspace_error", trace_id, **result)
+                return results
 
         for step in plan.steps:
             if step.tool_call is None:
@@ -30,7 +57,6 @@ class Executor:
 
             tool = step.tool_call
 
-            # Only registered tools can execute.
             decision = evaluate_command(tool.tool_name, self.policy)
 
             self.audit.record(
@@ -59,12 +85,20 @@ class Executor:
                 output = self.registry.execute(
                     tool.tool_name,
                     tool.arguments,
+                    workspace_path=(
+                        str(workspace_path)
+                        if workspace_path is not None
+                        else None
+                    ),
                 )
                 result = {
                     "step_id": step.step_id,
                     "status": "passed",
                     "output": output,
                 }
+                if workspace_path is not None:
+                    result["workspace_path"] = str(workspace_path)
+
                 self.audit.record("tool_executed", trace_id, **result)
 
             except Exception as exc:
