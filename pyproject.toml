@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kongali1720-multiagent-harness"
+version = "1.0.0"
+description = "Run multi-agent coding tasks in isolated Git worktrees with guardrails and audit logs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+authors = [{name = "KONGALI1720", email = "kongali1720@gmail.com"}]
+keywords = ["ai-coding-agent", "git-worktree", "code-review", "web-development", "audit-log", "multi-agent"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/kongali1720/kongali1720-multiagent-harness"
+Repository = "https://github.com/kongali1720/kongali1720-multiagent-harness"
+Issues = "https://github.com/kongali1720/kongali1720-multiagent-harness/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
